@@ -13,6 +13,15 @@ const queue   = ref([])
 const busy    = ref(false)
 const devMode = ref(/[?&]dev=1/.test(location.search))
 const sceneBg = ref('cockpit')
+const clean   = /[?&]clean=1/.test(location.search)
+
+/* ---- état de la connexion Twitch ------------------------------- */
+/* En mode OBS, seuls les problèmes et la demande de code s'affichent ;
+   « connecté » n'apparaît que dans l'aperçu. */
+const twitchStatus = ref(null)
+function onTwitchStatus(status) {
+  twitchStatus.value = status && (!clean || status.level !== 'ok') ? status : null
+}
 
 /* ---- file d'attente -------------------------------------------- */
 function push(evt) {
@@ -66,10 +75,10 @@ function onKeydown(e) {
 /* ---- initialisation -------------------------------------------- */
 onMounted(() => {
   window.Alerts = { push, types: Object.keys(TYPES) }
-  initTwitch(push)
+  initTwitch(push, onTwitchStatus)
   document.addEventListener('keydown', onKeydown)
 
-  if (/[?&]clean=1/.test(location.search)) {
+  if (clean) {
     document.documentElement.dataset.mode = 'clean'
   } else {
     setTimeout(() => push(sampleEvent('follow')), 600)
@@ -90,6 +99,11 @@ onUnmounted(() => {
     <div class="scene" :data-bg="sceneBg">
       <div class="stage">
         <AlertCard ref="alertCard" @dismissed="onDismissed" />
+        <div v-if="twitchStatus" class="tw-status" :data-level="twitchStatus.level" role="status">
+          <strong class="tw-status__title">{{ twitchStatus.title }}</strong>
+          <span class="tw-status__detail">{{ twitchStatus.detail }}</span>
+          <span v-if="twitchStatus.code" class="tw-status__code">{{ twitchStatus.code }}</span>
+        </div>
       </div>
     </div>
 

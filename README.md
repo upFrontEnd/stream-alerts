@@ -105,7 +105,24 @@ Champs communs : `user`, `message` (optionnel), `hold` (optionnel, écrase la du
 
 ## Connexion Twitch
 
-`src/twitch.js` lit le token OAuth dans `?token=` (ou `localStorage`) et ouvre un WebSocket EventSub. Correspondance des abonnements :
+`src/twitch.js` se connecte avec le flux OAuth « device code » et ouvre un WebSocket EventSub.
+
+1. Sur [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps), crée une application de **type de client « Public »**
+   (URL de redirection : `http://localhost`, elle ne sert pas). Une application publique n'a pas de secret.
+2. URL de la source OBS : `…/stream-alerts/?clean=1&client_id=<ID client>`.
+3. Au premier lancement, l'overlay affiche un code : le saisir sur [twitch.tv/activate](https://www.twitch.tv/activate).
+
+Le token et son refresh token sont gardés dans le `localStorage` d'OBS et renouvelés automatiquement
+(à chaque démarrage et avant expiration). Le refresh token expire après **30 jours sans utilisation** :
+dans ce cas, l'overlay redemande simplement un code.
+
+Permissions demandées : `moderator:read:followers`, `channel:read:subscriptions`, `bits:read`.
+Un token manuel reste accepté via `?token=`, sans renouvellement automatique.
+
+Tout problème (code à saisir, token invalide, alerte refusée par Twitch, Twitch injoignable) s'affiche
+dans un bandeau en haut de l'overlay, y compris en mode OBS.
+
+Correspondance des abonnements :
 
 | Abonnement EventSub | Type |
 | --- | --- |

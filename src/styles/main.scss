@@ -7,8 +7,10 @@
    - _base.scss  : reset, tokens --ui-*, thème clair/sombre, body
    - _bug.scss   : le composant d'alerte .bug (charte, structure, séquence)
    - _panel.scss : aperçu + panneau de test (absents en mode OBS)
+   - _status.scss : bandeau d'état de la connexion Twitch
 ================================================================== */
 
 @use 'base';
 @use 'bug';
 @use 'panel';
+@use 'status';

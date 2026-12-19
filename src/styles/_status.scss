@@ -1,0 +1,31 @@
+/* ==================================================================
+   Bandeau d'état Twitch — visible aussi en mode OBS (code de connexion,
+   erreurs), pour que rien ne tombe en panne en silence.
+================================================================== */
+.tw-status{
+  position:absolute;
+  top:10px;left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  gap:4px 10px;
+  max-width:calc(100% - 20px);
+  padding:8px 14px;
+  border-left:4px solid var(--tw-accent);
+  background:rgba(10,17,25,.92);
+  color:#e6edf5;
+  font-size:16px;line-height:1.3;
+  text-align:center;
+}
+.tw-status[data-level="ok"]{--tw-accent:#128a3c}
+.tw-status[data-level="info"]{--tw-accent:#009fe3}
+.tw-status[data-level="error"]{--tw-accent:#d93b30}
+
+.tw-status__title{font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tw-status__detail{font-weight:500;color:#b9c6d4}
+.tw-status__code{
+  flex-basis:100%;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:30px;font-weight:600;letter-spacing:.18em;
+  color:#fff;
+}
